@@ -1,5 +1,11 @@
 # Changelog
 
+# [1.4.0](https://github.com/commonality/archetypes-rules/compare/v1.3.13...v1.4.0) (2026-12-09)
+
+### Features
+
+* **quality:** analyze source code with Sonar ([2cd0214](https://github.com/commonality/archetypes-rules/commit/2cd021440b8fac9858fab65c7c5a3546838e62da))
+
 ## [1.3.13](https://github.com/commonality/archetypes-rules/compare/v1.3.12...v1.3.13) (2026-11-24)
 
 ### Bug Fixes
