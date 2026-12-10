@@ -1,17 +1,15 @@
 <h1>@commonalities/archetypes-rules</h1>
-<div align="center"><figure><figcaption><blockquote align="left">
-
-Move conditional logic out of source code and database triggers and into a reusable package, where you can be independently store, manage, and share explicit rules, saved as `JSON`. (Grules Rule Language (GRL) support coming soon).
-
-</blockquote></figcaption>
+<div align="center"><figure>
 
 ![banner](./docs/img/archetype-rules-logo.svg)
 
-</figure>
+<figcaption align="left">
 
-[![NPM version][npm-image]][npm-url] [![The MIT License][license-image]][license-url] [![FOSSA Status][fossa-image]][fossa-url] [![Known Vulnerabilities][vulnerabilities-image]][vulnerabilities-url] [![Security Rating][sonar-status-security-src]][sonar-status-security-url]<br>[![Code coverage badge][src-coverage-badge]][href-coverage] [![Codacy code quality][codacy-image]][codacy-url] <!--[![Quality gate status][sonar-status-quality-gate-src]][sonar-status-quality-gate-url]--> [![Reliability Rating][sonar-status-reliability-src]][sonar-status-reliability-url] [![Maintainability Rating][sonar-status-maintainability-src]][sonar-status-maintainability-url] [![Technical Debt Rating][sonar-status-tech-debt-src]][sonar-status-tech-debt-url]
+Move conditional logic out of source code and database triggers and into a reusable package, where you can be independently store, manage, and share explicit rules, saved as `JSON`. (Grules Rule Language (GRL) support coming soon).
 
-</div>
+[![NPM version][npm-image]][npm-url] [![The MIT License][license-image]][license-url] [![FOSSA Status][fossa-image]][fossa-url] [![Known Vulnerabilities][vulnerabilities-image]][vulnerabilities-url] [![Security Rating][sonar-status-security-src]][sonar-status-security-url] [![Code coverage badge][src-coverage-badge]][href-coverage] [![Codacy code quality][codacy-image]][codacy-url] [![Reliability Rating][sonar-status-reliability-src]][sonar-status-reliability-url] [![Maintainability Rating][sonar-status-maintainability-src]][sonar-status-maintainability-url] [![Technical Debt Rating][sonar-status-tech-debt-src]][sonar-status-tech-debt-url]
+
+</figcaption></figure></div>
 
 <a name="toc"></a>
 
@@ -32,9 +30,10 @@ Move conditional logic out of source code and database triggers and into a reusa
   - [3.1. Example 1: Is this customer eligible for a discount](#31-example-1-is-this-customer-eligible-for-a-discount)
   - [3.2. Example 2: Group discount for six or more people](#32-example-2-group-discount-for-six-or-more-people)
   - [3.3. Example 3: Is an airline passenger eligible for an upgrade?](#33-example-3-is-an-airline-passenger-eligible-for-an-upgrade)
-- [4. Maintainers](#4-maintainers)
-- [5. Contributions](#5-contributions)
-- [6. License](#6-license)
+- [4. API](#4-api)
+- [5. Maintainers](#5-maintainers)
+- [6. Contributions](#6-contributions)
+- [7. License](#7-license)
 
 <!-- tocstop -->
 
@@ -117,6 +116,12 @@ Suppose we have a very simple rule that checks whether a customer is eligible
 for a discount. In order to be eligible, the customer simply needs to be a Gold
 Card holder.
 
+<figure><figcaption>
+
+Figure 3.1–1: **A simple Rule with one Proposition.**
+
+</figcaption>
+
 ```javascript
 import { archetypes } from '@commonalities/archetypes-rules'
 const { Rule, RuleContext } = archetypes.rules
@@ -152,9 +157,17 @@ console.log(result)
 //   'archetypes.rules.Proposition' }
 ```
 
+</figure>
+
 ### 3.2. Example 2: Group discount for six or more people
 
 Say you provide a discount to a group of six or more people:
+
+<figure><figcaption>
+
+Figure 3.2–1: **A simple Rule with two Variables.**
+
+</figcaption>
 
 ```javascript
 import { archetypes } from '@commonalities/archetypes-rules'
@@ -206,18 +219,26 @@ console.log(result)
 // (actualNumPeople >= minNumPeople), value = false
 ```
 
+</figure>
+
 ### 3.3. Example 3: Is an airline passenger eligible for an upgrade?
 
 In this example, we’re determining whether a given airline passenger is eligible
 to have their coach seat upgraded to a first-class seat. In order to be
 eligible, a passenger must:
 
-- Be in economy class now and either
-  - Hold a Gold member card or
-  - Hold a Silver member card and
-- Their carry-on luggage must be less than or equal to 15.0 pounds.
+1. Be in economy class now and either
+   - Hold a Gold member card or
+   - Hold a Silver member card and
+1. Their carry-on luggage must be less than or equal to 15.0 pounds.
 
 In order to determine this, we must compare a passenger’s facts with our rule.
+
+<figure><figcaption>
+
+Figure 3.3–1: **A moderately complex rule** exmaple.
+
+</figcaption>
 
 ```javascript
 import { archetypes } from '@commonalities/archetypes-rules'
@@ -257,9 +278,15 @@ console.log(rule.evaluate(fact))
 // ), value = true
 ```
 
+</figure>
+
 <small>[⬆︎ toc](#toc)</small>
 
-## 4. Maintainers
+## 4. API
+
+For comprehensive documentation, please see the [GitHub pages for @commonalities/archetypes-rules](https://commonality.github.io/archetypes-rules/).
+
+## 5. Maintainers
 
 The following people maintain this product repository.
 
@@ -272,7 +299,7 @@ The following people maintain this product repository.
 
 <small>[⬆︎ toc](#toc)</small>
 
-## 5. Contributions
+## 6. Contributions
 
 [![GitHub Contributors](https://img.shields.io/github/contributors/commonality/archetypes-rules.svg?style=social)](https://github.com/commonality/archetypes-rules/graphs/contributors)・[![GitHub](https://img.shields.io/github/stars/commonality/archetypes-rules.svg?style=social)](https://github.com/commonality/archetypes-rules)・[![GitHub](https://img.shields.io/github/forks/commonality/archetypes-rules.svg?style=social)](https://github.com/commonality/archetypes-rules/network)
 
@@ -288,9 +315,9 @@ Before submitting a Pull Request, please review our:
 
 <small>[![Back to Table of contents][octicon-triangle-up][toc]](#toc)</small>
 
-## 6. License
+## 7. License
 
-[MIT](LICENSE) © 2019–2026 Greg Swindle
+[MIT](LICENSE) © 2019–2026 Greg Swindle.
 
 View the latest [**detailed legal NOTICE** report ![External link][octicon-link-external]][fossa-legal-notice-url].
 

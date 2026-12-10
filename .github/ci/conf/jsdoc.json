@@ -1,4 +1,8 @@
 {
+  "markdown": {
+    "idInHeadings": true,
+    "tags": ["figure"]
+  },
   "opts": {
     "template": "templates/default",
     "encoding": "utf8",
