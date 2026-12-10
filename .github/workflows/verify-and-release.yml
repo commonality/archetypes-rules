@@ -21,6 +21,10 @@ jobs:
         uses: pnpm/action-setup@v4.3.0
       - name: Setup Node.js
         uses: actions/setup-node@v7.1.0
+        with:
+          node-version: "lts/*"
+          registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
       - name: Install dependencies
         run: |
           pnpm install --frozen-lockfile

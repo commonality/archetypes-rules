@@ -1,15 +1,15 @@
 <h1>@commonalities/archetypes-rules</h1>
-<div align="center">
+<div align="center"><figure>
 
-![banner](https://raw.githubusercontent.com/commonality/archetypes-rules/refs/heads/main/docs/img/logos/logo.png)
+![banner](./docs/img/archetype-rules-logo.svg)
 
-</div>
+<figcaption align="left">
 
-[![The MIT License][license-image]][license-url] [![NPM version][npm-image]][npm-url] [![FOSSA Status][fossa-image]][fossa-url] [![Known Vulnerabilities][vulnerabilities-image]][vulnerabilities-url]<br>[![Code coverage badge][src-coverage-badge]][href-coverage] [![Codacy code quality][codacy-image]][codacy-url] <!--[![Quality gate status][sonar-status-quality-gate-src]][sonar-status-quality-gate-url]--> [![Security Rating][sonar-status-security-src]][sonar-status-security-url] [![Reliability Rating][sonar-status-reliability-src]][sonar-status-reliability-url] [![Maintainability Rating][sonar-status-maintainability-src]][sonar-status-maintainability-url] [![Technical Debt Rating][sonar-status-tech-debt-src]][sonar-status-tech-debt-url]
+Move conditional logic out of source code and database triggers and into a reusable package, where you can be independently store, manage, and share explicit rules, saved as `JSON`. (Grules Rule Language (GRL) support coming soon).
 
-> Move conditional logic out of source code and database triggers and into a
-> reusable package, where explicit rules can be independently defined and
-> managed.
+[![NPM version][npm-image]][npm-url] [![The MIT License][license-image]][license-url] [![FOSSA Status][fossa-image]][fossa-url] [![Known Vulnerabilities][vulnerabilities-image]][vulnerabilities-url] [![Security Rating][sonar-status-security-src]][sonar-status-security-url] [![Code coverage badge][src-coverage-badge]][href-coverage] [![Codacy code quality][codacy-image]][codacy-url] [![Reliability Rating][sonar-status-reliability-src]][sonar-status-reliability-url] [![Maintainability Rating][sonar-status-maintainability-src]][sonar-status-maintainability-url] [![Technical Debt Rating][sonar-status-tech-debt-src]][sonar-status-tech-debt-url]
+
+</figcaption></figure></div>
 
 <a name="toc"></a>
 
@@ -30,9 +30,10 @@
   - [3.1. Example 1: Is this customer eligible for a discount](#31-example-1-is-this-customer-eligible-for-a-discount)
   - [3.2. Example 2: Group discount for six or more people](#32-example-2-group-discount-for-six-or-more-people)
   - [3.3. Example 3: Is an airline passenger eligible for an upgrade?](#33-example-3-is-an-airline-passenger-eligible-for-an-upgrade)
-- [4. Maintainers](#4-maintainers)
-- [5. Contributions](#5-contributions)
-- [6. License](#6-license)
+- [4. API](#4-api)
+- [5. Maintainers](#5-maintainers)
+- [6. Contributions](#6-contributions)
+- [7. License](#7-license)
 
 <!-- tocstop -->
 
@@ -79,7 +80,7 @@ more..._](https://github.com/commonality/archetypes-rules/wiki/Variables)
 
 #### 1.2.3. `Operators`
 
-**Operators**: Boolean and quantifier operators.
+**Operators**: Boolean, comparison, and quantifier operators.
 
 ### 1.3. `RuleContexts` (aka "facts")
 
@@ -88,16 +89,13 @@ more..._](https://github.com/commonality/archetypes-rules/wiki/Variables)
 ### 1.4. `Rules` evaluate `RuleContexts`/`Facts`
 
 `Rules` evaluate `RuleContexts`. During evaluation, we determine whether a
-`RuleContext`/`Fact` complies with a `Rule`.
-
-returning a `Proposition` that tells us whether a given set of facts conform to
+`RuleContext`/`Fact` complies with a `Rule` returning a `Proposition` that tells us whether a given set of facts conform to
 the defined `Rule`.
 
-`RuleElements` are evaluated using [Reverse Polish Notation
-(RPN)](https://en.wikipedia.org/wiki/Reverse_Polish_notation). See the examples
-below for details.
+> [!TIP]
+> `RuleElements` are evaluated using [Reverse Polish Notation (RPN)](https://en.wikipedia.org/wiki/Reverse_Polish_notation). See the [examples in section 3](#3-usage) for details.
 
-<small>[![Back to Table of contents][octicon-triangle-up] [toc]](#toc)</small>
+<small>[⬆︎ toc](#toc)</small>
 
 ## 2. Installation
 
@@ -108,7 +106,7 @@ link][octicon-link-external]](https://pnpm.io) as its package manager.
 pnpm add @commonalities/archetypes-rules
 ```
 
-<small>[![Back to Table of contents][octicon-triangle-up] [toc]](#toc)</small>
+<small>[⬆︎ toc](#toc)</small>
 
 ## 3. Usage
 
@@ -118,9 +116,15 @@ Suppose we have a very simple rule that checks whether a customer is eligible
 for a discount. In order to be eligible, the customer simply needs to be a Gold
 Card holder.
 
+<figure><figcaption>
+
+Figure 3.1–1: **A simple Rule with one Proposition.**
+
+</figcaption>
+
 ```javascript
 import { archetypes } from '@commonalities/archetypes-rules'
-const { Proposition, Rule, RuleContext } = archetypes.rules
+const { Rule, RuleContext } = archetypes.rules
 
 // Create the rule
 const rule = new Rule(
@@ -153,9 +157,17 @@ console.log(result)
 //   'archetypes.rules.Proposition' }
 ```
 
+</figure>
+
 ### 3.2. Example 2: Group discount for six or more people
 
 Say you provide a discount to a group of six or more people:
+
+<figure><figcaption>
+
+Figure 3.2–1: **A simple Rule with two Variables.**
+
+</figcaption>
 
 ```javascript
 import { archetypes } from '@commonalities/archetypes-rules'
@@ -207,18 +219,26 @@ console.log(result)
 // (actualNumPeople >= minNumPeople), value = false
 ```
 
+</figure>
+
 ### 3.3. Example 3: Is an airline passenger eligible for an upgrade?
 
 In this example, we’re determining whether a given airline passenger is eligible
 to have their coach seat upgraded to a first-class seat. In order to be
 eligible, a passenger must:
 
-- Be in economy class now and either
-  - Hold a Gold member card or
-  - Hold a Silver member card and
-- Their carry-on luggage must be less than or equal to 15.0 pounds.
+1. Be in economy class now and either
+   - Hold a Gold member card or
+   - Hold a Silver member card and
+1. Their carry-on luggage must be less than or equal to 15.0 pounds.
 
 In order to determine this, we must compare a passenger’s facts with our rule.
+
+<figure><figcaption>
+
+Figure 3.3–1: **A moderately complex rule** exmaple.
+
+</figcaption>
 
 ```javascript
 import { archetypes } from '@commonalities/archetypes-rules'
@@ -258,28 +278,34 @@ console.log(rule.evaluate(fact))
 // ), value = true
 ```
 
-<small>[![Back to Table of contents][octicon-triangle-up] [toc]](#toc)</small>
+</figure>
 
-## 4. Maintainers
+<small>[⬆︎ toc](#toc)</small>
 
-[@gregswindle](https://github.com/gregswindle)
+## 4. API
+
+For comprehensive documentation, please see the [GitHub pages for @commonalities/archetypes-rules](https://commonality.github.io/archetypes-rules/).
+
+## 5. Maintainers
+
+The following people maintain this product repository.
+
+1. [@gregswindle](https://github.com/gregswindle)
+1. [@zaira-ardor](https://github.com/zaira-ardor)
 
 > [!NOTE]
 >
 > The [Maintainer Guide](./docs/maintainer-guide/README.md) describes how we develop and release **archetype-rules** (and has useful information for Maintainers and Trusted Committers).
 
-<small>[![Back to Table of contents][octicon-triangle-up] [toc]](#toc)</small>
+<small>[⬆︎ toc](#toc)</small>
 
-## 5. Contributions
+## 6. Contributions
 
-[![GitHub
-Contributors](https://img.shields.io/github/contributors/commonality/archetypes-rules.svg?style=social)](https://github.com/commonality/archetypes-rules/graphs/contributors)
-[![GitHub](https://img.shields.io/github/stars/commonality/archetypes-rules.svg?style=social)](https://github.com/commonality/archetypes-rules)
-[![GitHub](https://img.shields.io/github/forks/commonality/archetypes-rules.svg?style=social)](https://github.com/commonality/archetypes-rules/network)
+[![GitHub Contributors](https://img.shields.io/github/contributors/commonality/archetypes-rules.svg?style=social)](https://github.com/commonality/archetypes-rules/graphs/contributors)・[![GitHub](https://img.shields.io/github/stars/commonality/archetypes-rules.svg?style=social)](https://github.com/commonality/archetypes-rules)・[![GitHub](https://img.shields.io/github/forks/commonality/archetypes-rules.svg?style=social)](https://github.com/commonality/archetypes-rules/network)
 
-![Gratitude][octicon-heart] We gratefully accept Pull Requests. Here's what you need to know to get started.
+💛 We gratefully accept [Pull Requests][pr-url]. Here's what you need to know to get started.
 
-Before submitting a Pull Request, please read our:
+Before submitting a Pull Request, please review our:
 
 - [Code of Conduct](code-of-conduct.md)
 - [Contributing Aggreement](CONTRIBUTING.md)
@@ -289,17 +315,15 @@ Before submitting a Pull Request, please read our:
 
 <small>[![Back to Table of contents][octicon-triangle-up][toc]](#toc)</small>
 
-## 6. License
+## 7. License
 
-[MIT](LICENSE) © 2019–2026 Greg Swindle
+[MIT](LICENSE) © 2019–2026 Greg Swindle.
 
-[![Open Source Licenses][octicon-law] View the latest **detailed legal NOTICE**
-report ![External link][octicon-link-external]][fossa-legal-notice-url].
+View the latest [**detailed legal NOTICE** report ![External link][octicon-link-external]][fossa-legal-notice-url].
 
-[![FOSSA
-Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2Fcommonality%2Farchetypes-rules.svg?type=large&issueType=license)](https://app.fossa.com/projects/git%2Bgithub.com%2Fcommonality%2Farchetypes-rules?ref=badge_large&issueType=license)
+[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2Fcommonality%2Farchetypes-rules.svg?type=large&issueType=license)](https://app.fossa.com/projects/git%2Bgithub.com%2Fcommonality%2Farchetypes-rules?ref=badge_large&issueType=license)
 
-<small>[![Back to Table of contents][octicon-triangle-up] [toc]](#toc)</small>
+<small>[⬆︎ toc](#toc)</small>
 
 <!-- ⛔️ Do not remove this line or anything under it. ⛔️  -->
 
@@ -325,6 +349,8 @@ Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2Fcommonality%2Farch
 [license-url]: http://opensource.org/licenses/MIT
 [npm-image]: https://img.shields.io/npm/v/@commonalities/archetypes-rules.svg
 [npm-url]: https://npmjs.org/package/@commonalities/archetypes-rules
+[pr-url]: https://github.com/commonality/archetypes-rules/pulls 'View
+    @commonalities/archetypes-rules Pull Requests'
 [sonar-status-maintainability-src]:
     https://sonarcloud.io/api/project_badges/measure?project=commonality_archetypes-rules&metric=sqale_rating
     'Maintainability metrics'
@@ -355,9 +381,6 @@ Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2Fcommonality%2Farch
 
 <!-- Octicon img references  -->
 
-[octicon-heart]:
-    https://cdnjs.cloudflare.com/ajax/libs/octicons/8.3.0/svg/heart.svg
-[octicon-law]: https://cdnjs.cloudflare.com/ajax/libs/octicons/8.3.0/svg/law.svg
 [octicon-link-external]:
     https://cdnjs.cloudflare.com/ajax/libs/octicons/8.3.0/svg/link-external.svg
 [octicon-triangle-up]:

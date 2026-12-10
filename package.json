@@ -42,10 +42,10 @@
   },
   "devDependencies": {
     "@jest/globals": "30.5.2",
-    "@rollup/plugin-commonjs": "29.0.3",
-    "@rollup/plugin-json": "6.1.0",
+    "@rollup/plugin-commonjs": "29.1.0",
+    "@rollup/plugin-json": "6.2.0",
     "@rollup/plugin-node-resolve": "16.0.3",
-    "@rollup/plugin-terser": "1.0.2",
+    "@rollup/plugin-terser": "1.1.0",
     "@semantic-release/changelog": "7.0.0",
     "@semantic-release/commit-analyzer": "13.0.1",
     "@semantic-release/git": "11.0.1",
@@ -54,7 +54,7 @@
     "@semantic-release/release-notes-generator": "14.1.1",
     "jest": "30.5.2",
     "jest-junit": "17.0.0",
-    "semantic-release": "26.0.1"
+    "semantic-release": "26.0.2"
   },
   "engines": {
     "node": ">=24 <27",
@@ -125,7 +125,7 @@
   ],
   "license": "MIT",
   "main": "dist/archetypes-rules.mjs",
-  "packageManager": "pnpm@12.23.0",
+  "packageManager": "pnpm@12.28.0",
   "overrides": {
     "glob@>=9.0.0 <14.0.2": "^14.0.6",
     "minimatch@>=7.0.0 <11.0.1": "^11.0.1"

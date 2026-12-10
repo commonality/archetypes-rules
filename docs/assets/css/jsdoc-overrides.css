@@ -1,0 +1,8 @@
+:root {
+  color-scheme: light dark;
+}
+
+nav {
+  background: light-dark(#E8EDDF, #242423);
+  color: light-dark(black, #c9c9ca)
+}

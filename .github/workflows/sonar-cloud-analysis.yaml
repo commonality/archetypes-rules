@@ -35,11 +35,13 @@ jobs:
           path: ~/.sonar/cache
           key: ${{ runner.os }}-sonar
           restore-keys: ${{ runner.os }}-sonar
+      - uses: SonarSource/sonarqube-auth-action@v1
+        id: auth
       - name: SonarQube Scan
         uses: SonarSource/sonarqube-scan-action@v8.5.0
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         with:
           args: >
-            -Dsonar.organization=commonality
-            -Dsonar.projectKey=commonality_archetypes-rules
+           -Dsonar.organization=${{ steps.auth.outputs.organization }}
+           -Dsonar.projectKey=${{ steps.auth.outputs.project-key }}
